@@ -1,0 +1,217 @@
+/* =====================================================================
+   ARHAN — SHARED FOUNDATION
+   One type scale, one spacing system, one motion language for all mocks.
+   Each mock sets its own colours/fonts via the variables below and must
+   only use these tokens for font sizes and section spacing.
+   ===================================================================== */
+
+:root {
+  /* ---- Type scale (fluid, 360px → 1600px) ---- */
+  --fs-display: clamp(2.6rem, 1.55rem + 3.6vw, 5rem);
+  --fs-h1: clamp(2.3rem, 1.5rem + 2.7vw, 4rem);
+  --fs-h2: clamp(1.9rem, 1.4rem + 1.7vw, 3rem);
+  --fs-h3: clamp(1.3rem, 1.18rem + 0.4vw, 1.6rem);
+  --fs-h4: clamp(1.12rem, 1.06rem + 0.2vw, 1.25rem);
+  --fs-lead: clamp(1.1rem, 1.04rem + 0.25vw, 1.28rem);
+  --fs-body: 1.0625rem;
+  --fs-sm: 0.9375rem;
+  --fs-xs: 0.8125rem;
+
+  /* ---- Rhythm ---- */
+  --max: 1320px;
+  --gutter: clamp(20px, 4.2vw, 56px);
+  --sec: clamp(88px, 9vw, 140px);
+  --sec-sm: clamp(64px, 6vw, 96px);
+  --gap: clamp(16px, 1.8vw, 28px);
+  --gap-lg: clamp(28px, 4vw, 64px);
+  --hdr-h: 80px;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ---- Per-mock overridable defaults ---- */
+  --head-weight: 600;
+  --head-tracking: -0.025em;
+  --head-transform: none;
+  --head-scale: 1;
+  --head-lh: 1.1;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+img, video, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+p { margin: 0 0 1em; }
+p:last-child { margin-bottom: 0; }
+ul, ol { margin: 0; }
+::selection { background: var(--accent); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4, .t-display {
+  font-family: var(--font-display), sans-serif;
+  font-weight: var(--head-weight);
+  letter-spacing: var(--head-tracking);
+  text-transform: var(--head-transform);
+  line-height: var(--head-lh);
+  margin: 0 0 0.45em;
+  text-wrap: balance;
+}
+.t-display { font-size: min(calc(var(--fs-display) * var(--head-scale)), 10.5svh); line-height: 1.02; }
+h1, .t-h1 { font-size: min(calc(var(--fs-h1) * var(--head-scale)), 9.5svh); }
+h2, .t-h2 { font-size: calc(var(--fs-h2) * var(--head-scale)); }
+h3, .t-h3 { font-size: calc(var(--fs-h3) * var(--head-scale)); line-height: 1.2; }
+h4, .t-h4 { font-size: calc(var(--fs-h4) * var(--head-scale)); line-height: 1.25; }
+.t-lead { font-size: var(--fs-lead); line-height: 1.6; }
+.t-body { font-size: var(--fs-body); }
+.t-sm { font-size: var(--fs-sm); }
+.t-xs { font-size: var(--fs-xs); }
+.t-muted { color: var(--text-2); }
+p { text-wrap: pretty; }
+
+/* ---------- Layout ---------- */
+.container { width: min(var(--max), 100% - 2 * var(--gutter)); margin-inline: auto; }
+.container--wide { width: min(1560px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.container--narrow { width: min(860px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.section { padding-block: var(--sec); position: relative; }
+.section--sm { padding-block: var(--sec-sm); }
+.anchor { scroll-margin-top: calc(var(--hdr-h) + 72px); }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.af-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* Media wrapper: no white holes while images load */
+.media { position: relative; overflow: hidden; background: var(--surface-2); }
+.media > img, .media > video { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Motion: reveal ---------- */
+.reveal { --rv-y: 36px; --rv-x: 0px; --rv-s: 1; opacity: 0; transform: translate3d(var(--rv-x), var(--rv-y), 0) scale(var(--rv-s)); transition: opacity 0.9s var(--ease-out), transform 1.1s var(--ease-out); will-change: opacity, transform; }
+.reveal[data-reveal="fade"] { --rv-y: 0px; }
+.reveal[data-reveal="left"] { --rv-y: 0px; --rv-x: -48px; }
+.reveal[data-reveal="right"] { --rv-y: 0px; --rv-x: 48px; }
+.reveal[data-reveal="scale"] { --rv-y: 0px; --rv-s: 0.94; }
+.reveal[data-reveal="mask"], .reveal[data-reveal="wipe"] { --rv-y: 0px; opacity: 1; }
+.reveal.is-in { opacity: 1; transform: none; }
+/* Mask/wipe clip the CHILDREN (clipping the observed element itself would stop IntersectionObserver firing). */
+.reveal[data-reveal="mask"] > * { clip-path: inset(100% 0 0 0); transition: clip-path 1.3s var(--ease-io); }
+.reveal[data-reveal="wipe"] > * { clip-path: inset(0 100% 0 0); transition: clip-path 1.3s var(--ease-io); }
+.reveal[data-reveal="mask"].is-in > *, .reveal[data-reveal="wipe"].is-in > * { clip-path: inset(0 0 0 0); }
+.reveal[data-reveal="mask"] > img, .reveal[data-reveal="wipe"] > img, .reveal[data-reveal="mask"] > video { transform: scale(1.16); transition: clip-path 1.3s var(--ease-io), transform 1.8s var(--ease-out); }
+.reveal[data-reveal="mask"].is-in > img, .reveal[data-reveal="wipe"].is-in > img, .reveal[data-reveal="mask"].is-in > video { transform: none; }
+
+/* Stagger: children animate one after another */
+.stagger > * { opacity: 0; transform: translate3d(0, 32px, 0); transition: opacity 0.8s var(--ease-out), transform 1s var(--ease-out); }
+.stagger.is-in > * { opacity: 1; transform: none; }
+.stagger.reveal { opacity: 1; transform: none; }
+.stagger > :nth-child(2) { transition-delay: 0.08s; }
+.stagger > :nth-child(3) { transition-delay: 0.16s; }
+.stagger > :nth-child(4) { transition-delay: 0.24s; }
+.stagger > :nth-child(5) { transition-delay: 0.32s; }
+.stagger > :nth-child(6) { transition-delay: 0.4s; }
+.stagger > :nth-child(7) { transition-delay: 0.48s; }
+.stagger > :nth-child(n + 8) { transition-delay: 0.56s; }
+
+/* Split text: word-by-word rise */
+.split-text { opacity: 1 !important; transform: none !important; }
+.split-text .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.1em 0.14em; margin: 0 -0.1em -0.14em; }
+.split-text .w > span { display: inline-block; transform: translate3d(0, 110%, 0); transition: transform 1.1s var(--ease-out); transition-delay: calc(var(--i, 0) * 45ms); }
+.split-text.is-in .w > span { transform: none; }
+
+/* Parallax targets (driven by Motion.tsx) */
+[data-parallax] { will-change: transform; }
+.parallax { overflow: hidden; }
+.parallax > img, .parallax > video { width: 100%; height: 118%; object-fit: cover; margin-top: -9%; }
+
+/* Scroll progress */
+.scroll-progress { position: fixed; left: 0; top: 0; z-index: 200; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--grad); pointer-events: none; }
+
+/* Preloader */
+.preloader { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: var(--preloader-bg, #0c0e12); color: #fff; transition: clip-path 1s var(--ease-io), visibility 1s; clip-path: inset(0 0 0 0); }
+.preloader.is-done { clip-path: inset(0 0 100% 0); visibility: hidden; }
+.preloader-inner { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.preloader img { width: 64px; animation: pl-pop 1s var(--ease-out) both; }
+.preloader-word { font-family: var(--font-display), sans-serif; font-size: var(--fs-h4); letter-spacing: 0.5em; padding-left: 0.5em; font-weight: 600; overflow: hidden; }
+.preloader-word span { display: inline-block; animation: pl-rise 0.9s var(--ease-out) 0.15s both; }
+.preloader-bar { width: 160px; height: 2px; background: rgba(255, 255, 255, 0.15); overflow: hidden; border-radius: 2px; }
+.preloader-bar i { display: block; height: 100%; background: var(--grad); animation: pl-bar 1.1s var(--ease-io) both; }
+@keyframes pl-pop { from { opacity: 0; transform: scale(0.6) rotate(-8deg); } }
+@keyframes pl-rise { from { transform: translateY(110%); } }
+@keyframes pl-bar { from { transform: translateX(-100%); } }
+
+/* Global network map */
+.gnet { position: relative; }
+.gnet svg { width: 100%; height: auto; overflow: visible; }
+.gnet-dots { stroke: var(--map-dot, rgba(255, 255, 255, 0.22)); stroke-width: 1.25; stroke-linecap: round; fill: none; }
+.gnet-arc { fill: none; stroke: var(--map-arc, var(--accent)); stroke-width: 0.8; stroke-linecap: round; stroke-dasharray: 1 0; opacity: 0.9; }
+.gnet-arc--main { stroke-width: 1.6; }
+.gnet-flow { fill: none; stroke: var(--map-flow, #fff); stroke-width: 0.9; stroke-linecap: round; stroke-dasharray: 3 140; animation: gnet-flow 3.2s linear infinite; }
+.gnet-draw { stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset 2.4s var(--ease-io); }
+.is-in .gnet-draw { stroke-dashoffset: 0; }
+.gnet-node { fill: var(--map-node, var(--accent)); }
+.gnet-pulse { fill: none; stroke: var(--map-node, var(--accent)); stroke-width: 0.5; transform-box: fill-box; transform-origin: center; animation: gnet-pulse 2.6s var(--ease-out) infinite; }
+.gnet-label { font-family: var(--font-body), sans-serif; font-size: 5.2px; font-weight: 600; fill: var(--map-label, #fff); letter-spacing: 0.04em; }
+.gnet-sub { font-size: 3.8px; font-weight: 400; fill: var(--map-sub, rgba(255, 255, 255, 0.7)); }
+@keyframes gnet-flow { from { stroke-dashoffset: 143; } to { stroke-dashoffset: 0; } }
+@keyframes gnet-pulse { 0% { transform: scale(0.4); opacity: 1; } 100% { transform: scale(3.2); opacity: 0; } }
+
+/* Marquee */
+.marquee { overflow: hidden; white-space: nowrap; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: inline-flex; gap: var(--marquee-gap, 48px); animation: marquee var(--marquee-speed, 38s) linear infinite; padding-right: var(--marquee-gap, 48px); }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal > *, .stagger > *, .split-text .w > span { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
+  .marquee-track, .gnet-flow, .gnet-pulse { animation: none !important; }
+  .preloader { display: none; }
+  [data-parallax] { transform: none !important; }
+}
+
+/* ---------- Photographic finish ----------
+   Unified colour grade for imagery (set --media-filter per mock) and a very
+   subtle film grain, so generated imagery reads as one cohesive photo set. */
+main img:not([src*="logo"]), main video { filter: var(--media-filter, none); }
+body::after { content: ""; position: fixed; inset: 0; z-index: 250; pointer-events: none; opacity: var(--grain, 0.045); background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
+/* ---------- Phones: calmer, faster motion ---------- */
+@media (max-width: 760px) {
+  .reveal { --rv-y: 22px; transition-duration: 0.7s, 0.8s; }
+  .reveal[data-reveal="left"], .reveal[data-reveal="right"] { --rv-x: 0px; --rv-y: 22px; }
+  .stagger > * { transform: translate3d(0, 18px, 0); transition-duration: 0.6s, 0.7s; }
+  .split-text .w > span { transition-duration: 0.8s; transition-delay: calc(var(--i, 0) * 25ms); }
+  body { -webkit-tap-highlight-color: transparent; }
+}
+@media (hover: none) {
+  a, button { touch-action: manipulation; }
+}
+
+/* ---------- Touch ergonomics: comfortable tap targets on phones ---------- */
+@media (hover: none) and (max-width: 900px) {
+  .link-arrow, .line-link, .link-line, .arrow, .pill-link { min-height: 44px; align-items: center; }
+  .logo small, .logo-sub, .logo-word small { font-size: 12px !important; letter-spacing: 0.22em !important; }
+}
+
+/* Phones: zoom the network map onto the Japan–India corridor so arcs and labels stay legible */
+@media (max-width: 700px) {
+  .gnet { overflow: hidden; }
+  .gnet svg { width: 230%; max-width: none; margin-left: -128%; }
+}
