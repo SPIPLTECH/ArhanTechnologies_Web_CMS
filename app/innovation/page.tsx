@@ -16,7 +16,7 @@ export default function Innovation() {
         video="water-reactors"
         crumbs={[{ label: "Innovation", href: "/innovation" }]}
       />
-      <section className="section">
+      <section className="section flow">
         <div className="container">
           <SectionHead eyebrow="Innovation platforms" title="From the lab to everyday life." text="Built on Japanese research and adapted for Indian industries and communities." />
           <Reveal stagger className="grid-3">

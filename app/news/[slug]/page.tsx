@@ -22,7 +22,7 @@ export default async function NewsArticle({ params }: Props) {
   const more = news.filter((n) => n.slug !== item.slug).slice(0, 3);
   return (
     <>
-      <article className="article">
+      <article className="article flow">
         <div className="container container--narrow">
           <nav className="crumbs crumbs--dark" aria-label="Breadcrumb">
             <Link href="/">Home</Link>

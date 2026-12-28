@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Careers" };
 export default function Careers() {
   return (
     <>
-      <PageHero eyebrow="Careers" title={careersIntro.headline} text={careersIntro.text} video="auto-assembly" crumbs={[{ label: "Careers", href: "/careers" }]} />
+      <PageHero eyebrow="Careers" title={careersIntro.headline} text={careersIntro.text} video="engineers-floor" crumbs={[{ label: "Careers", href: "/careers" }]} />
 
       <section className="section">
         <div className="container">
@@ -29,7 +29,7 @@ export default function Careers() {
         </div>
       </section>
 
-      <section id="positions" className="section section--soft anchor">
+      <section id="positions" className="section section--soft anchor flow">
         <div className="container container--narrow">
           <SectionHead eyebrow="Positions" title="Current openings." />
           <CareersBoard />
@@ -62,7 +62,7 @@ export default function Careers() {
               <p className="t-lead t-muted">{careersIntro.associate.text}</p>
             </Reveal>
             <Reveal variant="mask" className="media wide-img">
-              <img src="/media/img/engine-workshop.webp" alt="" loading="lazy" />
+              <img src="/media/video/hmi-engineer.jpg" alt="" loading="lazy" />
             </Reveal>
           </div>
           <Reveal variant="right" className="form-card">

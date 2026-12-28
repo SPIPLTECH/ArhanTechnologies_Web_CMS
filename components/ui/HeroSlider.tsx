@@ -14,7 +14,7 @@ const slides = [
     cta: "Discover Arhan",
   },
   {
-    video: "machining-center",
+    video: "cnc-milling-alu",
     label: "Products & Solutions",
     title: "Japanese precision for Indian industry.",
     text: "Machine tools, mechatronics, material handling and semiconductor solutions that raise productivity and global competitiveness.",
@@ -30,7 +30,7 @@ const slides = [
     cta: "See our innovations",
   },
   {
-    video: "campus-aerial",
+    video: "green-plant-aerial",
     label: "Sustainability",
     title: "Progress that protects the planet.",
     text: "Industries that produce more with less — less energy, less waste, less water.",

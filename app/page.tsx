@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import GlobeStory from "@/components/GlobeStory";
 import SplitText from "@/components/SplitText";
 import VideoBg from "@/components/VideoBg";
 import Counter from "@/components/Counter";
@@ -67,6 +68,8 @@ export default function Home() {
         </div>
       </section>
 
+      <GlobeStory />
+
       {/* Global network */}
       <section className="section global">
         <div className="container global-grid">
@@ -78,7 +81,12 @@ export default function Home() {
             <Reveal delay={150}>
               <p className="t-lead global-text">{globalReach.text}</p>
             </Reveal>
-            <Reveal stagger className="global-points">
+
+          </div>
+          <GlobalNetwork className="global-map" />
+        </div>
+        <div className="container">
+            <Reveal stagger className="global-points global-points--row">
               {globalReach.points.map((p) => (
                 <div key={p.key} className="global-point">
                   <span className="global-key">{p.key}</span>
@@ -89,8 +97,6 @@ export default function Home() {
                 </div>
               ))}
             </Reveal>
-          </div>
-          <GlobalNetwork className="global-map" />
         </div>
       </section>
 

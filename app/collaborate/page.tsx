@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Reveal from "@/components/Reveal";
 import SplitText from "@/components/SplitText";
 import InquiryForm from "@/components/InquiryForm";
@@ -21,9 +22,10 @@ export default function Collaborate() {
       <LocalNav items={collaborate.map((c) => [c.id, c.title] as [string, string])} />
 
       {collaborate.map((c, i) => (
-        <section key={c.id} id={c.id} className={`section anchor ${i % 2 ? "section--soft" : ""}`}>
-          <div className="container">
-            <div className={`zig ${i % 2 ? "zig--rev" : ""}`}>
+        <Fragment key={c.id}>
+          {/* Screen 1 — the programme */}
+          <section id={c.id} className={`section anchor ${i % 2 ? "section--soft" : ""}`}>
+            <div className={`container zig ${i % 2 ? "zig--rev" : ""}`}>
               <Reveal variant="mask" className="zig-media media">
                 <img src={c.image} alt="" loading="lazy" />
               </Reveal>
@@ -43,15 +45,22 @@ export default function Collaborate() {
                 </Reveal>
               </div>
             </div>
-            <Reveal className="form-card form-card--wide">
-              <div className="form-card-head">
-                <h3 className="t-h3">Apply — {c.title}</h3>
-                <p className="t-muted">Our team reviews every application and responds within a few working days.</p>
-              </div>
-              <InquiryForm type={c.type} fields={["company", "phone", "country", "message"]} messageLabel="Tell us about you and your goals" submitLabel="Submit application" />
-            </Reveal>
-          </div>
-        </section>
+          </section>
+
+          {/* Screen 2 — apply */}
+          <section className={`section ${i % 2 ? "section--soft" : ""}`}>
+            <div className="container">
+              <Reveal className="form-card form-card--wide">
+                <div className="form-card-head">
+                  <p className="eyebrow">Apply</p>
+                  <h3 className="t-h3">{c.title}</h3>
+                  <p className="t-muted">Our team reviews every application and responds within a few working days.</p>
+                </div>
+                <InquiryForm type={c.type} fields={["company", "phone", "country", "message"]} messageLabel="Tell us about you and your goals" submitLabel="Submit application" />
+              </Reveal>
+            </div>
+          </section>
+        </Fragment>
       ))}
     </>
   );

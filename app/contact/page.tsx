@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
 import InquiryForm from "@/components/InquiryForm";
+import EmailList from "@/components/EmailList";
 import GlobalNetwork from "@/components/GlobalNetwork";
 import PageHero from "@/components/ui/PageHero";
 import { company } from "@/lib/content";
@@ -14,7 +15,7 @@ export default function Contact() {
         eyebrow="Contact"
         title="Let’s start a conversation."
         text="Questions about our technologies, partnerships or careers? Our team is here to help."
-        image="/media/img/aircraft.webp"
+        video="earth"
         crumbs={[{ label: "Contact", href: "/contact" }]}
       />
       <section className="section">
@@ -39,11 +40,8 @@ export default function Contact() {
               </div>
             ))}
             <div className="office">
-              <p className="facts-label">Direct</p>
-              <p>
-                <a href={`mailto:${company.email}`}>{company.email}</a>
-              </p>
-              <p>{company.phone}</p>
+              <p className="facts-label">Write to us</p>
+              <EmailList />
             </div>
           </Reveal>
         </div>

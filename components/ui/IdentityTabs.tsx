@@ -30,7 +30,7 @@ export default function IdentityTabs() {
         </div>
         <div key={t.key} className="itabs-body" role="tabpanel">
           <h3 className="t-h2">{t.data.title}</h3>
-          {t.data.paragraphs.map((p) => (
+          {t.data.paragraphs.slice(0, 2).map((p) => (
             <p key={p}>{p}</p>
           ))}
         </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import EarthStory from "@/components/EarthStory";
 import Reveal from "@/components/Reveal";
 import SplitText from "@/components/SplitText";
 import PageHero from "@/components/ui/PageHero";
@@ -40,6 +41,8 @@ export default function About() {
         </div>
       </section>
 
+      <EarthStory />
+
       <section id="values" className="section section--soft anchor">
         <div className="container">
           <Reveal stagger className="mv">
@@ -56,6 +59,11 @@ export default function About() {
               </div>
             ))}
           </Reveal>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
           <SectionHead eyebrow="Our Values" title={valuesIntro} />
           <Reveal stagger className="values values--cards">
             {values.map((v) => (
@@ -67,6 +75,11 @@ export default function About() {
               </div>
             ))}
           </Reveal>
+        </div>
+      </section>
+
+      <section className="section section--soft">
+        <div className="container">
           <Reveal className="commit">
             <p className="eyebrow">Our Commitment</p>
             <p className="t-h3 commit-title">{commitment.title}</p>
@@ -75,7 +88,7 @@ export default function About() {
         </div>
       </section>
 
-      <section id="founder" className="section anchor">
+      <section id="founder" className="section anchor flow">
         <div className="container founder">
           <Reveal variant="left" className="founder-card">
             <div className="founder-mono" aria-hidden>
@@ -102,7 +115,7 @@ export default function About() {
         </div>
       </section>
 
-      <section id="story" className="section section--soft anchor">
+      <section id="story" className="section section--soft anchor flow">
         <div className="container">
           <SectionHead eyebrow="Our Story" title="From precision engineering to a global innovation group." center />
           <ol className="timeline">

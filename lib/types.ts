@@ -13,6 +13,8 @@ export type Offering = {
   image: string;
   gallery: string[];
   video: string;
+  /** Short process films shown on the detail page, each matched to its caption. */
+  clips?: { video: string; title: string; text: string }[];
 };
 
 export type Value = { no: string; title: string; tagline: string; text: string };

@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Sustainability" };
 export default function Sustainability() {
   return (
     <>
-      <PageHero eyebrow="Sustainability" title={sustainability.headline} text={sustainability.intro} video="campus-aerial" crumbs={[{ label: "Sustainability", href: "/sustainability" }]} />
+      <PageHero eyebrow="Sustainability" title={sustainability.headline} text={sustainability.intro} video="wind-solar" crumbs={[{ label: "Sustainability", href: "/sustainability" }]} />
       <LocalNav items={sustainability.pillars.map((p) => [p.id, p.title] as [string, string])} />
 
       {sustainability.pillars.map((p, i) => (

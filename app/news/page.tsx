@@ -19,7 +19,7 @@ export default function News() {
         image="/media/img/earth.webp"
         crumbs={[{ label: "News", href: "/news" }]}
       />
-      <section className="section">
+      <section className="section flow">
         <div className="container">
           <Reveal className="lead-news">
             <Link href={`/news/${lead.slug}`}>

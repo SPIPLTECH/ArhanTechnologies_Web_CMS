@@ -15,12 +15,15 @@ export const company = {
   identityLine: "Our Identity. Our Purpose. Our Future.",
   philosophy: "Advancing Global Progress through Japanese Technologies and Creating Original Innovations for the Future.",
   founder: { name: "Sudesh Rokade", role: "Founder & President, Arhan Group" },
-  // Placeholder contact details — replace with confirmed client information before launch.
-  email: "info@arhan-group.com",
-  phone: "+91 00000 00000",
+  email: "info@arhan.co.in",
+  emails: [
+    { label: "General enquiries", address: "info@arhan.co.in" },
+    { label: "Partnerships & associations", address: "partners@arhan.co.in" },
+    { label: "Careers & associates", address: "careers@arhan.co.in" },
+  ],
   offices: [
-    { city: "India", label: "Corporate Headquarters", lines: ["Arhan Technologies", "Address to be confirmed"] },
-    { city: "Japan", label: "Technology Liaison", lines: ["Arhan Group — Japan Desk", "Address to be confirmed"] },
+    { city: "India", label: "Corporate Headquarters", lines: ["Arhan Technologies", "Engineering, sales & service for Indian industry"] },
+    { city: "Japan", label: "Technology Liaison", lines: ["Arhan Group — Japan Desk", "Technology partnerships & sourcing"] },
   ],
 };
 
@@ -168,8 +171,13 @@ export const products: Offering[] = [
     benefits: ["Higher precision and repeatability", "Shorter cycle times", "Reduced scrap and rework", "Lifetime service & spares"],
     industries: ["Automotive", "Aerospace", "General Engineering", "Energy", "Medical Devices"],
     image: img("cnc-milling"),
-    gallery: [img("cnc-lathe"), img("robot-cell"), img("engine-workshop")],
-    video: "cnc-machining",
+    gallery: [img("cnc-vmc"), img("cmm-probe"), img("laser-cutting")],
+    video: "cnc-milling-alu",
+    clips: [
+      { video: "cnc-turning", title: "Turning", text: "High-rigidity lathes producing shafts and precision turned parts." },
+      { video: "robot-shaft-loading", title: "Automated loading", text: "Robots tend machines for continuous, lights-out production." },
+      { video: "cmm-inspection", title: "Inspection", text: "CMM measurement verifies every critical dimension." },
+    ],
   },
   {
     slug: "mechatronics",
@@ -191,8 +199,13 @@ export const products: Offering[] = [
     benefits: ["Micron-level motion control", "Flexible, reprogrammable lines", "Real-time process data", "Compact machine footprint"],
     industries: ["Automotive", "Electronics", "Semiconductor", "Packaging", "Healthcare"],
     image: img("linear-stage"),
-    gallery: [img("mechatronics-line"), img("robotic-welding"), img("control-panels")],
-    video: "mechatronics",
+    gallery: [img("linear-axis"), img("servo-drive"), img("pneumatic-actuators")],
+    video: "servo-actuator",
+    clips: [
+      { video: "robot-assembly", title: "Robotic assembly", text: "Collaborative robots assembling components at the workstation." },
+      { video: "vision-sorting", title: "Machine vision", text: "Camera systems inspect and sort parts in real time." },
+      { video: "hmi-engineer", title: "Controls & HMI", text: "PLC and HMI systems give operators full process control." },
+    ],
   },
   {
     slug: "material-handling-automation",
@@ -214,8 +227,13 @@ export const products: Offering[] = [
     benefits: ["Faster, safer material movement", "Optimised floor space", "Full traceability", "Lower handling cost"],
     industries: ["Automotive", "FMCG", "E-commerce & Logistics", "Pharma", "Heavy Engineering"],
     image: img("conveyor-system"),
-    gallery: [img("smart-warehouse"), img("mechatronics-line"), img("robot-cell")],
-    video: "agv-line",
+    gallery: [img("agv-fleet"), img("asrs-warehouse"), img("gantry-crane")],
+    video: "robot-conveyor-line",
+    clips: [
+      { video: "sensor-sorting", title: "Sensor sorting", text: "Sensors identify and divert parts automatically along the line." },
+      { video: "packaging-line", title: "Dispatch conveyors", text: "Packed goods move to dispatch without manual handling." },
+      { video: "agv-line", title: "AGV logistics", text: "Autonomous vehicles carry material between processes." },
+    ],
   },
   {
     slug: "semiconductor",
@@ -237,8 +255,13 @@ export const products: Offering[] = [
     benefits: ["Cleanroom-grade reliability", "Higher yield", "Access to Japanese supply chains", "Scalable automation"],
     industries: ["Semiconductor Fabs", "OSAT", "Electronics", "Display & Solar", "Research Institutes"],
     image: img("cleanroom"),
-    gallery: [img("pcb"), img("data-center"), img("control-panels")],
-    video: "wafer",
+    gallery: [img("pcb"), img("vision-inspection"), img("control-cabinet")],
+    video: "cleanroom-wafer",
+    clips: [
+      { video: "wafer", title: "Wafer handling", text: "Precision transfer and positioning in cleanroom conditions." },
+      { video: "vision-sorting", title: "Inspection", text: "Vision systems check components at high speed." },
+      { video: "micro-assembly", title: "Process R&D", text: "Equipment trials and process development with partners." },
+    ],
   },
 ];
 
@@ -267,7 +290,7 @@ export const innovations: Offering[] = [
     benefits: ["Chemical-free approach", "Longer asset life", "Healthier environments", "Broad application range"],
     industries: ["Water Treatment", "Food Processing", "Agriculture", "Healthcare", "Facilities"],
     image: img("water-sensors"),
-    gallery: [img("process-skid"), img("research-lab"), img("manifold")],
+    gallery: [img("flow-meters"), img("process-skid"), img("water-piping")],
     video: "water-reactors",
   },
   {
@@ -290,7 +313,7 @@ export const innovations: Offering[] = [
     benefits: ["Lower scaling & maintenance", "Water & energy savings", "Improved hygiene", "Sustainable resource use"],
     industries: ["Manufacturing", "Agriculture", "Hospitality", "Real Estate", "Municipal"],
     image: img("water-ro"),
-    gallery: [img("tank-farm"), img("pumps"), img("pilot-plant")],
+    gallery: [img("ro-plant"), img("pump-motor"), img("tank-farm")],
     video: "water-tanks",
   },
   {
@@ -313,7 +336,7 @@ export const innovations: Offering[] = [
     benefits: ["Lower energy bills", "Reduced CO₂ emissions", "Longer surface life", "Easy application"],
     industries: ["Buildings", "Manufacturing", "Logistics & Cold Chain", "Energy", "Transport"],
     image: img("coating-booth"),
-    gallery: [img("energy-plant"), img("process-modules"), img("green-campus")],
+    gallery: [img("heat-exchanger-plant"), img("pressure-vessel"), img("energy-plant")],
     video: "heat-exchanger",
   },
   {
@@ -335,8 +358,8 @@ export const innovations: Offering[] = [
     ],
     benefits: ["Long-lasting hydrophobic effect", "Less cleaning", "Weather protection", "Transparent finish"],
     industries: ["Construction", "Automotive", "Electronics", "Marine", "Infrastructure"],
-    image: img("rail-bridge"),
-    gallery: [img("bullet-train"), img("coating-booth"), img("aircraft")],
+    image: img("curing-oven"),
+    gallery: [img("coating-booth"), img("bullet-train"), img("rail-bridge")],
     video: "pipe-system",
   },
   {
@@ -359,7 +382,7 @@ export const innovations: Offering[] = [
     benefits: ["Works with natural & indoor light", "Continuous purification", "Low maintenance", "Environment-friendly"],
     industries: ["Healthcare", "Buildings", "Transport", "Hospitality", "Water Treatment"],
     image: img("photocatalyst-reactor"),
-    gallery: [img("research-lab"), img("operating-room"), img("green-campus")],
+    gallery: [img("uv-reactor"), img("operating-room"), img("research-lab")],
     video: "process-hall",
   },
 ];
@@ -379,8 +402,8 @@ export const sustainability = {
       tagline: "A cleaner, smarter, more prosperous world.",
       text: "We envision industries that produce more with less — less energy, less waste, less water. By combining Japanese efficiency with India's industrial scale, we aim to make sustainable manufacturing the standard, not the exception.",
       points: ["Energy-efficient manufacturing technologies", "Clean technologies for air, water and surfaces", "Long-life, low-waste engineering"],
-      image: img("green-campus"),
-      video: "campus-aerial",
+      image: img("green-factory"),
+      video: "green-plant-aerial",
     },
     {
       id: "our-approach",
@@ -388,8 +411,8 @@ export const sustainability = {
       tagline: "Sustainability engineered into every solution.",
       text: "Every machine, line and coating we deliver is evaluated for its lifetime impact. Precision reduces scrap, automation reduces energy per part, and functional coatings reduce maintenance and emissions. We work with customers to measure and improve — continuously.",
       points: ["Lifecycle thinking from design to service", "Kaizen-driven continuous improvement", "Partnerships for shared environmental goals"],
-      image: img("energy-plant"),
-      video: "heat-exchanger",
+      image: img("heat-recovery"),
+      video: "robot-line-cell",
     },
     {
       id: "water",
@@ -397,8 +420,8 @@ export const sustainability = {
       tagline: "Every drop matters.",
       text: "Water is life — and one of the most pressing challenges of our time. Through structured water, safe oxidation control and photocatalytic treatment, we help industries and communities use water more efficiently and keep it cleaner.",
       points: ["Water-saving process technologies", "Chemical-free treatment approaches", "Solutions for industry, agriculture and communities"],
-      image: img("water-ro"),
-      video: "water-hall",
+      image: img("water-treatment"),
+      video: "river-forest",
     },
   ],
 };

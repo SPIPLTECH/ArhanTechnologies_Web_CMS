@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import ClipStrip from "@/components/ClipStrip";
 import SplitText from "@/components/SplitText";
 import VideoBg from "@/components/VideoBg";
 import InquiryForm from "@/components/InquiryForm";
@@ -77,6 +78,15 @@ export default function OfferingDetail({ item, siblings, base, section }: Props)
           </Reveal>
         </div>
       </section>
+
+      {item.clips && (
+        <section className="section">
+          <div className="container">
+            <SectionHead eyebrow="In action" title={`${item.title} at work.`} />
+            <ClipStrip item={item} />
+          </div>
+        </section>
+      )}
 
       <section className="vband">
         <div className="vband-media">
